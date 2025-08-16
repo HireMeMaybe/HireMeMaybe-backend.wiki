@@ -24,11 +24,11 @@ root
 
 ```
 - Most part of code will develop inside `/internal` which will contains several module
-- internal/auth will contains logic about authentication such as Oauth2, Login/Logout
-- internal/database will contain connection interface for database
-- internal/model will contain model for ORM 
-- internal/server will contain implementation of server and it's handler
-- cmd/api/main.go will contain only starting script. Implementation and logic should not belong there
+- `internal/auth` will contains logic about authentication such as Oauth2, Login/Logout
+- `internal/database` will contain connection interface for database
+- `internal/model` will contain model for ORM 
+- `internal/server` will contain implementation of server and it's handler
+- cmd/api/main.go` will contain only starting script. Implementation and logic should not belong there
 
 ## 2. Naming Conventions
 - **Packages**: Short, use lowercase, no underscores or mixed caps.  
