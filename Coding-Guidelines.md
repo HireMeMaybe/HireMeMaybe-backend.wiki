@@ -26,7 +26,7 @@ import (
     "myproject/internal/auth"
 )
 ```
-12. General Best Practices
+## 3. General Best Practices
 * Keep functions small and focused (ideally < 50 lines).
 * Avoid global variables.
 * Prefer composition over inheritance.
