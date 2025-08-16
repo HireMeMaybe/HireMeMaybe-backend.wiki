@@ -28,7 +28,7 @@ root
 - `internal/database` will contain connection interface for database
 - `internal/model` will contain model for ORM 
 - `internal/server` will contain implementation of server and it's handler
-- cmd/api/main.go` will contain only starting script. Implementation and logic should not belong there
+- `cmd/api/main.go` will contain only starting script. Implementation and logic should not belong there
 
 ## 2. Naming Conventions
 - **Packages**: Short, use lowercase, no underscores or mixed caps.  
