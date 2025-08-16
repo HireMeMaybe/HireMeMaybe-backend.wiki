@@ -1,6 +1,36 @@
 # Golang
 
-## 1. Naming Conventions
+## 1. Project structure
+- This project use boilerplate from [go-blueprint](https://github.com/Melkeydev/go-blueprint)
+```
+root
+root
+├── Makefile
+├── README.md
+├── cmd
+│   └── api
+│       └── main.go
+├── docker-compose.yml
+├── go.mod
+├── go.sum
+├── internal
+    ├── auth
+    ├── database
+    │   ├── database.go
+    ├── model
+    └── server
+       ├── routes.go
+       └── server.go
+
+```
+- Most part of code will develop inside `/internal` which will contains several module
+- internal/auth will contains logic about authentication such as Oauth2, Login/Logout
+- internal/database will contain connection interface for database
+- internal/model will contain model for ORM 
+- internal/server will contain implementation of server and it's handler
+- cmd/api/main.go will contain only starting script. Implementation and logic should not belong there
+
+## 2. Naming Conventions
 - **Packages**: Short, use lowercase, no underscores or mixed caps.  
 ✅ `jsonutil` ❌ `JsonUtil`
 - **Variables and Functions**: use `camelCase`.  
@@ -11,7 +41,7 @@
 ✅ `MaxUsers`, `defaultTimeout`
 - Avoid abbreviations unless they are widely accepted (`URL`, `ID`, `HTTP`).
 
-## 2. Code Formatting
+## 3. Code Formatting
 - Always use `go fmt ./...` before committing code.
 - Limit lines to **80–100 characters** when possible.
 - Use **tabs** (not spaces) for indentation (Go default).
@@ -27,10 +57,10 @@ import (
 )
 ```
 
-## 3. Lintings
+## 4. Lintings
 * Always use `golangci-lint` before commit
 
-## 4. General Best Practices
+## 5. General Best Practices
 * Keep functions small and focused (ideally < 50 lines).
 * Avoid global variables.
 * Prefer composition over inheritance.
