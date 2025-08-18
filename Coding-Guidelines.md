@@ -43,6 +43,7 @@ root
 
 ## 3. Code Formatting
 - Always use `go fmt ./...` before committing code.
+- Or use `golangci-lint fat`
 - Limit lines to **80–100 characters** when possible.
 - Use **tabs** (not spaces) for indentation (Go default).
 - Group imports:
@@ -58,7 +59,7 @@ import (
 ```
 
 ## 4. Lintings
-* Always use `golangci-lint` before commit
+* Always use `golangci-lint lint` before commit
 
 ## 5. General Best Practices
 * Keep functions small and focused (ideally < 50 lines).
