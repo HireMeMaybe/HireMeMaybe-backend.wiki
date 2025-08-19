@@ -70,7 +70,7 @@ Implicit explanation of what this PR does
 
 ## Description
 
-- The description for the changes in this pull request.
+The description for the changes in this pull request.
 
 ## Functional Acceptance Criteria (Not required for Documentation update)
 
