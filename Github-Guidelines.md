@@ -164,7 +164,7 @@ body: [description] (optional)
 - Require PR reviews (≥1)
 - Require status checks: build/tests + SonarQube Quality Gate
 - Enforce linear history (squash & merge preferred)
-- Disallow direct pushes to main
+- Disallow direct pushes to prod and main
 
 ---
 
