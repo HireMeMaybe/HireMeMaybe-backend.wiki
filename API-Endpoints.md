@@ -1,3 +1,4 @@
+# Authentication
 ## POST /auth/google/cpsk
 Register new CPSK student user or login user that already exist via Google Oauth2 and provided access token
 - Request body schema
@@ -39,108 +40,6 @@ Register new CPSK student user or login user that already exist via Google Oauth
 - Return 400 if
     - Authorization code not provided
     - Can't validated authorization code
-
-## PUT /cpsk/profile         
-Update currently login CPSK student profile. This path require user authentication
-- Request body schema
-    ```
-    {
-    "first_name": "Pasu",
-    "last_name": "Sasin",
-    "User": {
-        "tel": "999999998888"
-    },
-    "soft_skill": ["Communicate", "Sigma"],
-    "program": "SKE",
-    "year": "3"
-    }
-    ```
-- Return 200 if
-    - User are authenticated and sent valid profile data.
-    ```
-    Response body example: 
-    {
-        "id": "ccd99d76-2d7b-4e0c-80e1-fbecfa5e8886",
-        "User": {
-            "ID": 0,
-            "CreatedAt": "2025-08-27T13:28:14.858623+07:00",
-            "UpdatedAt": "2025-08-28T20:53:05.54688+07:00",
-            "DeletedAt": null,
-            "tel": "999999998888",
-            "email": "opxz7148@gmail.com",
-            "id": "ccd99d76-2d7b-4e0c-80e1-fbecfa5e8886",
-            "username": "OHM"
-        },
-        "first_name": "Pasu",
-        "last_name": "Sasin",
-        "program": null,
-        "year": null,
-        "soft_skill": [
-            "Communicate",
-            "Sigma"
-        ],
-        "resume_id": 1,
-    }
-    ```
-- Return 400 if
-    - Sending nothing or other content type not application/json
-- Return 401 if
-    - Authorization code not provided
-
-## GET /cpsk/myprofile
-Get currently login user profile. This path require user authentication
-- Return 200 if
-    - Authorization are valid and able to login / register return with user information and access token
-        ```
-        Response body example: 
-        {
-            "id": "ccd99d76-2d7b-4e0c-80e1-fbecfa5e8886",
-            "User": {
-                "ID": 0,
-                "CreatedAt": "2025-08-27T13:28:14.858623+07:00",
-                "UpdatedAt": "2025-08-28T20:53:05.54688+07:00",
-                "DeletedAt": null,
-                "tel": "999999998888",
-                "email": "opxz7148@gmail.com",
-                "id": "ccd99d76-2d7b-4e0c-80e1-fbecfa5e8886",
-                "username": "OHM"
-            },
-            "first_name": "Pasu",
-            "last_name": "Sasin",
-            "program": null,
-            "year": null,
-            "soft_skill": [
-                "Communicate",
-                "Sigma"
-            ],
-            "resume_id": 1,
-        }
-        ```
-    - Return 400 if
-        - Sending nothing or other content type not application/json
-    - Return 401 if
-        - Authorization code not provided
-
-## POST /cpsk/profile/resume 
-Upload resume. This path require user authentication
-File must sent in form of form-data
-- Return 200 if
-    - File are valid
-    ```
-    Response body example: 
-    Currently it return user information same as /cpsk/myprofile , which is not intended, will fix next iteration
-    ```
-- Return 400 if
-    - Sending nothing in payload
-- Return 401 if
-    - Authorization code not provided 
-
-## GET /file/{file ID}
-return file in form of application/application-octet-stream
-- Return 200 if
-    - File is found and handle correctly
-- Return 404 if
-    - Can't find file with providded ID
 
 ## POST /auth/google/company
 Register new Company user or login user that already exist via Google Oauth2 and provided access token
@@ -195,6 +94,41 @@ Register new Company user or login user that already exist via Google Oauth2 and
     - Database error
     - Unable to generate access token
 
+# Get Profile
+## GET /cpsk/myprofile
+Get currently login user profile. This path require user authentication
+- Return 200 if
+    - Authorization are valid and able to login / register return with user information and access token
+        ```
+        Response body example: 
+        {
+            "id": "ccd99d76-2d7b-4e0c-80e1-fbecfa5e8886",
+            "User": {
+                "ID": 0,
+                "CreatedAt": "2025-08-27T13:28:14.858623+07:00",
+                "UpdatedAt": "2025-08-28T20:53:05.54688+07:00",
+                "DeletedAt": null,
+                "tel": "999999998888",
+                "email": "opxz7148@gmail.com",
+                "id": "ccd99d76-2d7b-4e0c-80e1-fbecfa5e8886",
+                "username": "OHM"
+            },
+            "first_name": "Pasu",
+            "last_name": "Sasin",
+            "program": null,
+            "year": null,
+            "soft_skill": [
+                "Communicate",
+                "Sigma"
+            ],
+            "resume_id": 1,
+        }
+        ```
+- Return 400 if
+    - Sending nothing or other content type not application/json
+- Return 401 if
+    - Authorization code not provided
+
 ## GET /company/myprofile
 Retrieve company profile from database and response in JSON format
 - Return 200 if
@@ -231,9 +165,78 @@ Retrieve company profile from database and response in JSON format
     - Database error
     - Internal server error
 
+## GET /file/{file ID}
+return file in form of application/application-octet-stream
+- Return 200 if
+    - File is found and handle correctly
+- Return 404 if
+    - Can't find file with providded ID
+
+# Edit profile
+## PUT /cpsk/profile      
+Update currently login CPSK student profile. This path require user authentication
+- Request body schema
+    ```
+    {
+    "first_name": "Pasu",
+    "last_name": "Sasin",
+    "User": {
+        "tel": "999999998888"
+    },
+    "soft_skill": ["Communicate", "Sigma"],
+    "program": "SKE",
+    "year": "3"
+    }
+    ```
+- Return 200 if
+    - User are authenticated and sent valid profile data.
+        ```
+        Response body example: 
+        {
+            "id": "ccd99d76-2d7b-4e0c-80e1-fbecfa5e8886",
+            "User": {
+                "ID": 0,
+                "CreatedAt": "2025-08-27T13:28:14.858623+07:00",
+                "UpdatedAt": "2025-08-28T20:53:05.54688+07:00",
+                "DeletedAt": null,
+                "tel": "999999998888",
+                "email": "opxz7148@gmail.com",
+                "id": "ccd99d76-2d7b-4e0c-80e1-fbecfa5e8886",
+                "username": "OHM"
+            },
+            "first_name": "Pasu",
+            "last_name": "Sasin",
+            "program": null,
+            "year": null,
+            "soft_skill": [
+                "Communicate",
+                "Sigma"
+            ],
+            "resume_id": 1,
+        }
+        ```
+- Return 400 if
+    - Sending nothing or other content type not application/json
+- Return 401 if
+    - Authorization code not provided
+
 ## PUT /company/profile
 Edit company profile ,override record in database, and response in JSON format
-- Return same result as GET /company/myprofile
+- Return same result as [GET /company/myprofile](#get-companymyprofile)
+
+## POST /cpsk/profile/resume 
+Upload resume. This path require user authentication
+File must sent in form of form-data
+- Return 200 if
+    - File are valid
+    ```
+    Response body example: 
+    Currently it return user information same as /cpsk/myprofile , which is not intended, will fix next iteration
+    ```
+- Return 400 if
+    - Sending nothing in payload
+- Return 401 if
+    - Authorization code not provided 
 
 ## POST /company/profile/logo
 Upload or update logo of company
