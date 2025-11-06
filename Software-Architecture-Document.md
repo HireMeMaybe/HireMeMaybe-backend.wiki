@@ -382,9 +382,9 @@ func NewFileController(db *database.DBinstanceStruct, storage CloudStorageClient
 ```
 ---
 
-## 6. System Architecture
+## 5. System Architecture
 
-### 6.1 High-Level Component Diagram
+### 5.1 High-Level Component Diagram
 
 ```
 ┌───────────────────────────────────────────────────────────┐
@@ -432,7 +432,7 @@ func NewFileController(db *database.DBinstanceStruct, storage CloudStorageClient
 └──────────────┘ └──────────────┘ └──────────────┘
 ```
 
-### 6.2 Request Flow Diagram
+### 5.2 Request Flow Diagram
 
 ```
 Client Request
@@ -480,9 +480,9 @@ Client Request
 
 ---
 
-## 7. Module Structure
+## 6. Module Structure
 
-### 7.1 Package Organization
+### 6.1 Package Organization
 
 ```
 internal/
@@ -543,7 +543,7 @@ internal/
     └── util.go             # General utilities
 ```
 
-### 7.2 Package Responsibilities
+### 6.2 Package Responsibilities
 
 | Package | Responsibility | Key Components |
 |---------|---------------|----------------|
@@ -558,70 +558,13 @@ internal/
 
 ---
 
-## 8. Data Architecture
+## 7. Data Architecture
 
-### 8.1 Entity Relationship Diagram
+### 7.1 Entity Relationship Diagram
 
-```
-┌─────────────────────────────────────────────────────────┐
-│                        User (Base)                      │
-│  • ID (UUID, PK)                                        │
-│  • Email (unique)                                       │
-│  • Username (unique)                                    │
-│  • Role (admin/company/cpsk/visitor)                    │
-│  • PunishmentID (FK, nullable)                          │
-└────────────┬────────────────────────────────────────────┘
-             │
-             │ Inherited by
-     ┌───────┴────────┬─────────────┬──────────────┐
-     │                │             │              │
-┌────▼─────┐  ┌──────▼──────┐ ┌────▼────┐  ┌──────▼──────┐
-│  Admin   │  │  Company    │ │  CPSK   │  │  Visitor    │
-│  User    │  │    User     │ │  User   │  │    User     │
-└──────────┘  │             │ │         │  └─────────────┘
-              │ • LogoID    │ │• ResumeID│
-              │ • BannerID  │ └─────┬────┘
-              │ • Verified  │       │
-              └──────┬──────┘       │
-                     │              │
-                     │ 1:N          │ N:M
-                     │              │
-              ┌──────▼──────┐       │
-              │  Job Post   │       │
-              │             │◄──────┘
-              │ • Title     │  Applications
-              │ • Location  │
-              │ • Salary    │
-              └──────┬──────┘
-                     │
-                     │ 1:N
-                     │
-              ┌──────▼──────┐
-              │ Application │
-              │             │
-              │ • PostID    │
-              │ • CPSK_ID   │
-              │ • Status    │
-              └─────────────┘
+<img width="1214" height="1614" alt="HireMeMaybe-2" src="https://github.com/user-attachments/assets/b11a6ffb-56f5-4ab2-a588-c8df7f9b42f6" />
 
-┌─────────────────┐         ┌─────────────────┐
-│  ReportOnUser   │         │  ReportOnPost   │
-│                 │         │                 │
-│ • ReporterID    │         │ • ReporterID    │
-│ • ReportedID    │         │ • ReportedID    │
-│ • Status        │         │ • Status        │
-└─────────────────┘         └─────────────────┘
-
-┌─────────────────┐         ┌─────────────────┐
-│  Punishment     │         │      File       │
-│                 │         │                 │
-│ • Type (ban/    │         │ • StorageKey    │
-│   suspend)      │         │ • ContentType   │
-│ • EndTime       │         │ • Size          │
-└─────────────────┘         └─────────────────┘
-```
-
-### 8.2 Key Data Models
+### 7.2 Key Data Models
 
 #### **User Hierarchy**
 ```go
@@ -699,20 +642,18 @@ type ReportOnPost struct {
 }
 ```
 
-### 8.3 Database Schema Design Principles
+### 7.3 Database Schema Design Principles
 
 1. **UUID Primary Keys**: All users use UUID for distributed system compatibility
 2. **Foreign Key Constraints**: Cascade deletes ensure referential integrity
 3. **Indexes**: Applied on frequently queried fields (email, username, role)
 4. **Nullable Fields**: Optional relationships (e.g., Punishment, Logo) are nullable
 5. **Enums via Constraints**: Role, status fields validated via CHECK constraints
-6. **Embedded Structs**: Shared fields use composition (ReportCommon, EditableInfo)
-
 ---
 
-## 9. Security Architecture
+## 8. Security Architecture
 
-### 9.1 Authentication Mechanisms
+### 8.1 Authentication Mechanisms
 
 #### **OAuth 2.0 (Google)**
 ```go
@@ -761,7 +702,7 @@ token := jwt.NewWithClaims(jwt.SigningMethodHS256, jwt.MapClaims{
 - `iss`: Issuer (application name)
 - `exp`: Expiration timestamp (7 days)
 
-### 9.2 Authorization Model (RBAC)
+### 8.2 Authorization Model (RBAC)
 
 #### **Role Definitions**
 ```go
@@ -799,14 +740,13 @@ needAdmin.Use(middleware.CheckRole(model.RoleAdmin))
 reportRoute.POST("/post", middleware.CheckRole(model.RoleCPSK, model.RoleVisitor), ...)
 ```
 
-### 9.3 Punishment System
+### 8.3 Punishment System
 
 ```go
 type PunishmentStruct struct {
     PunishmentType string      // "ban" or "suspend"
     PunishStart    time.Time
     PunishEnd      *time.Time  // nil = permanent
-    Reason         string
 }
 
 // Middleware checks punishment status
@@ -820,7 +760,7 @@ func CheckPunishment(db *database.DBinstanceStruct, punishmentType string) gin.H
 - **Ban**: Blocks all authenticated endpoints
 - **Suspend**: Blocks specific actions (posting jobs, applying)
 
-### 9.4 Input Validation
+### 8.4 Input Validation
 
 ```go
 // Request body validation with struct tags
@@ -838,11 +778,11 @@ if err := c.ShouldBindJSON(&req); err != nil {
 }
 ```
 
-### 9.5 Security Best PracticesApplied
+### 8.5 Security Best Practices Applied
 
 1. **SQL Injection Prevention**: GORM parameterized queries
 2. **Password Security**: Bcrypt hashing with salt
-3. **Token Security**: Short-lived JWT tokens (7 days)
+3. **Token Security**: Short-lived JWT tokens (1 hour)
 4. **CORS Configuration**: Whitelist allowed origins
 5. **File Upload Security**: Size limits, content-type validation
 6. **Error Messages**: Generic errors to avoid information leakage
@@ -850,9 +790,9 @@ if err := c.ShouldBindJSON(&req); err != nil {
 
 ---
 
-## 10. API Design
+## 9. API Design
 
-### 10.1 RESTful Principles
+### 9.1 RESTful Principles
 
 **Resource-Based URLs:**
 ```
@@ -879,7 +819,7 @@ DELETE /api/v1/jobpost/:id       # Delete job post
 - `404 Not Found`: Resource not found
 - `500 Internal Server Error`: Server error
 
-### 10.2 API Versioning
+### 9.2 API Versioning
 
 ```go
 v1 := r.Group("/api/v1")
@@ -891,13 +831,13 @@ v1 := r.Group("/api/v1")
 - Future versions can coexist
 - Clear API evolution path
 
-### 10.3 Authentication Header
+### 9.3 Authentication Header
 
 ```
 Authorization: Bearer <JWT_TOKEN>
 ```
 
-### 10.4 Swagger Documentation
+### 9.4 Swagger Documentation
 
 Following swaggo format
 
@@ -919,9 +859,9 @@ Following swaggo format
 
 ---
 
-## 11. Technology Stack
+## 10. Technology Stack
 
-### 11.1 Core Technologies
+### 10.1 Core Technologies
 
 | Component | Technology | Version | Purpose |
 |-----------|-----------|---------|---------|
@@ -934,7 +874,7 @@ Following swaggo format
 | Password | bcrypt (crypto) | 0.42.0 | Password hashing |
 | Cloud Storage | Google Cloud Storage | 1.57.1 | File storage |
 
-### 11.2 Development Tools
+### 10.2 Development Tools
 
 | Tool | Purpose |
 |------|---------|
@@ -945,7 +885,7 @@ Following swaggo format
 | testcontainers | Integration testing |
 | testify | Test assertions |
 
-### 11.3 Key Dependencies
+### 10.3 Key Dependencies
 
 ```go
 // Web & HTTP
@@ -982,9 +922,9 @@ github.com/joho/godotenv
 
 ---
 
-## 12. Key Design Decisions
+## 11. Key Design Decisions
 
-### 12.1 Controller Decomposition
+### 11.1 Controller Decomposition
 
 **Decision:** Split monolithic `JobController` into domain-specific controllers
 
@@ -1021,9 +961,9 @@ internal/controller/
 **Trade-offs:**
 - More packages to manage
 - Slightly more imports
-- ✅ Better long-term maintainability
+- Better long-term maintainability
 
-### 12.2 Middleware-Based Authorization
+### 11.2 Middleware-Based Authorization
 
 **Decision:** Use middleware chain for authentication and authorization
 
@@ -1051,7 +991,7 @@ needAdmin.Use(middleware.CheckRole(model.RoleAdmin))
 - Additional middleware overhead (minimal)
 - ✅ Much cleaner than per-handler checks
 
-### 12.3 Cloud Storage for Files
+### 11.3 Cloud Storage for Files
 
 **Decision:** Use Google Cloud Storage instead of local filesystem
 
@@ -1071,9 +1011,8 @@ needAdmin.Use(middleware.CheckRole(model.RoleAdmin))
 - External dependency
 - Network latency for uploads/downloads
 - Potential cost implications
-- ✅ Worth it for production scalability
 
-### 12.4 UUID for User IDs
+### 11.4 UUID for User IDs
 
 **Decision:** Use UUID instead of auto-increment integers
 
@@ -1088,7 +1027,7 @@ needAdmin.Use(middleware.CheckRole(model.RoleAdmin))
 - Slightly slower joins
 - ✅ Better for modern distributed architectures
 
-### 12.5 Embedded Structs for Shared Fields
+### 11.5 Embedded Structs for Shared Fields
 
 **Decision:** Use composition with embedded structs
 
@@ -1113,26 +1052,12 @@ type ReportOnUser struct {
 - Go idiom (composition over inheritance)
 - GORM supports embedded structs
 
-### 12.6 Separate Test Utilities Package
-
-**Decision:** Create `testutil` package for shared test helpers
-
-**Context:** Test helper functions were duplicated across test files
-
-**Solution:**
-```go
-// internal/testutil/http_helper.go
-func MakeJSONRequest(...) (*httptest.ResponseRecorder, map[string]interface{}) {
-    // Reusable test helper
-}
-```
-
 **Rationale:**
 - DRY for test code
 - Accessible from all test files
 - Consistent test setup
 
-### 12.7 Panic on Startup Failures
+### 11.7 Panic on Startup Failures
 
 **Decision:** Use `panic()` for critical initialization failures
 
@@ -1288,7 +1213,7 @@ r.Use(cors.New(cors.Config{
 
 ### 14.1 Architecture Improvements
 
-#### **2. Add Service Layer**
+#### **Add Service Layer**
 **Current State:** Business logic mixed in controllers
 
 **Example:**
@@ -1317,7 +1242,7 @@ func (s *JobPostService) CreateJobPost(...) (*model.JobPost, error) {
 
 ### 14.2 Testing Improvements
 
-#### **9. Increase Test Coverage**
+#### **Increase Test Coverage**
 **Current State:** Limited test coverage
 
 **Recommended:**
@@ -1335,7 +1260,7 @@ func (s *JobPostService) CreateJobPost(...) (*model.JobPost, error) {
 
 ### 14.3 Performance Improvements
 
-#### **13. Implement Rate Limiting**
+#### **Implement Rate Limiting**
 **Current State:** No rate limiting
 
 **Recommended:**
@@ -1358,7 +1283,7 @@ func RateLimitMiddleware() gin.HandlerFunc {
 
 ### 14.4 Observability Improvements
 
-#### **14. Add Structured Logging**
+#### **Add Structured Logging**
 **Current State:** Basic Gin logging
 
 **Benefits:**
@@ -1368,7 +1293,7 @@ func RateLimitMiddleware() gin.HandlerFunc {
 
 ---
 
-#### **15. Add Metrics & Monitoring**
+#### **Add Metrics & Monitoring**
 **Current State:** No metrics collection
 
 **Metrics to track:**
@@ -1382,7 +1307,7 @@ func RateLimitMiddleware() gin.HandlerFunc {
 
 ### 14.5 Security Enhancements
 
-#### **17. Add Input Sanitization**
+#### **Add Input Sanitization**
 **Current State:** Basic validation only
 
 **Recommended:**
@@ -1401,7 +1326,7 @@ sanitized := p.Sanitize(userInput)
 
 ---
 
-#### **19. Add Security Headers**
+#### **Add Security Headers**
 **Current State:** Basic CORS only
 
 **Recommended:**
@@ -1421,7 +1346,7 @@ r.Use(secure.New(secure.Config{
 
 ### 14.6 Scalability Improvements
 
-#### **25. Implement Async Job Processing**
+#### **Implement Async Job Processing**
 **Current State:** Synchronous processing
 
 **Recommended:**
@@ -1440,7 +1365,7 @@ r.Use(secure.New(secure.Config{
 
 ---
 
-#### **26. Add Database Read Replicas**
+#### **Add Database Read Replicas**
 **Current State:** Single database instance
 
 **Recommended:**
@@ -1452,7 +1377,7 @@ r.Use(secure.New(secure.Config{
 
 ### 14.7 Code Organization
 
-#### **27. Implement Feature-Based Structure**
+#### **Implement Feature-Based Structure**
 **Current State:** Layer-based structure (controller/, model/, etc.)
 
 **Alternative:** Feature-based organization
