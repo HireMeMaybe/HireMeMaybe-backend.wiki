@@ -384,53 +384,9 @@ func NewFileController(db *database.DBinstanceStruct, storage CloudStorageClient
 
 ## 5. System Architecture
 
-### 5.1 High-Level Component Diagram
+### 5.1 UML-Class diagram
 
-```
-┌───────────────────────────────────────────────────────────┐
-│                    Client Applications                    │
-│           (Web Frontend, Mobile Apps, APIs)               │
-└──────────────────────────┬────────────────────────────────┘
-                           │ HTTPS/JSON
-                           │
-┌──────────────────────────▼────────────────────────────────┐
-│                  Gin Web Server                           │
-│  ┌─────────────────────────────────────────────────────┐  │
-│  │              CORS Middleware                        │  │
-│  └─────────────────────┬───────────────────────────────┘  │
-│  ┌─────────────────────▼───────────────────────────────┐  │
-│  │           Request Processing Pipeline               │  │
-│  │  • RequireAuth     (JWT validation)                 │  │
-│  │  • CheckRole       (RBAC enforcement)               │  │
-│  │  • CheckPunishment (Ban/suspend check)              │  │
-│  │  • SizeLimit       (File upload limits)             │  │
-│  └─────────────────────┬───────────────────────────────┘  │
-└────────────────────────┼───────────────────────────────────┘
-                         │
-        ┌────────────────┼────────────────┐
-        │                │                │
-┌───────▼──────┐ ┌───────▼──────┐ ┌──────▼───────┐
-│    Auth      │ │ Controllers  │ │    File      │
-│  Handlers    │ │  (Business)  │ │  Controller  │
-│              │ │              │ │              │
-│ • OAuth      │ │ • JobPost    │ │ • Upload     │
-│ • Local      │ │ • Company    │ │ • Download   │
-│ • JWT        │ │ • Admin      │ │              │
-└───────┬──────┘ └───────┬──────┘ └──────┬───────┘
-        │                │                │
-        └────────────────┼────────────────┘
-                         │
-        ┌────────────────┼────────────────┐
-        │                │                │
-┌───────▼──────┐ ┌───────▼──────┐ ┌──────▼───────┐
-│  PostgreSQL  │ │  GORM ORM    │ │ Cloud Storage│
-│   Database   │ │              │ │   (GCS/S3)   │
-│              │ │ • Migrations │ │              │
-│ • Users      │ │ • Relations  │ │ • Logos      │
-│ • Jobs       │ │ • Queries    │ │ • Banners    │
-│ • Reports    │ │              │ │ • Resumes    │
-└──────────────┘ └──────────────┘ └──────────────┘
-```
+<img width="4340" height="3012" alt="image" src="https://github.com/user-attachments/assets/d9ec142c-e3bf-4ce1-91bd-009e27dc9298" />
 
 ### 5.2 Sequence Diagram (Login and Creating a jobpost)
 
