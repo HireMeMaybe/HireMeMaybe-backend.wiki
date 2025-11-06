@@ -183,7 +183,7 @@ func MakeJSONRequest(...) (*httptest.ResponseRecorder, map[string]interface{}) {
 - Middleware functions reused across routes
 - Shared utilities in `utilities` package
 - Common test helpers in `testutil` package
-- Embedded structs for shared fields (`EditableJobPostInfo`, `ReportCommon`)
+- Embedded structs for shared fields (`ReportCommon`)
 
 ## 3.5 KISS (Keep It Simple, Stupid)
 
@@ -292,7 +292,6 @@ if err := c.ShouldBindJSON(&req); err != nil {
 **Evidence:**
 - Startup failures cause panic (fail fast at initialization)
 - Early validation with immediate returns
-- No silent failures
 
 ## 3.9 Pure Fabrication
 ```go
