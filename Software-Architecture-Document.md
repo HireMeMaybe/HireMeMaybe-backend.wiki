@@ -616,7 +616,7 @@ token := jwt.NewWithClaims(jwt.SigningMethodHS256, jwt.MapClaims{
 - `iss`: Issuer (application name)
 - `exp`: Expiration timestamp (7 days)
 
-### 8.2 Authorization Model (RBAC)
+### 8.2 Authorization Model
 
 #### **Role Definitions**
 ```go
