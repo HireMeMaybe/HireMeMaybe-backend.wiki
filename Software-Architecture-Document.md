@@ -104,7 +104,6 @@ type CompanyController struct {
 **Evidence:**
 - Controllers decomposed by domain (`jobpost`, `company`, `admin`, `report`, etc.)
 - Middleware separated by concern (`RequireAuth`, `CheckRole`, `CheckPunishment`)
-- Each file focuses on specific functionality
 
 ## 3.2 Open/Closed Principle (OCP)
 System is open for extension, closed for modification:
