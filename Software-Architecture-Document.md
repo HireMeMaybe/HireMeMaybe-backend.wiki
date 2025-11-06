@@ -386,11 +386,11 @@ func NewFileController(db *database.DBinstanceStruct, storage CloudStorageClient
 
 ### 5.1 UML-Class diagram
 
-<img width="4340" height="3012" alt="image" src="https://github.com/user-attachments/assets/d9ec142c-e3bf-4ce1-91bd-009e27dc9298" />
+<img width="4340" alt="image" src="https://github.com/user-attachments/assets/d9ec142c-e3bf-4ce1-91bd-009e27dc9298" />
 
 ### 5.2 Sequence Diagram (Login and Creating a jobpost)
 
-<img width="2273" height="3552" alt="sqdiagram2" src="https://github.com/user-attachments/assets/cd2a7b91-9bf4-4d57-971e-f2e611aa42a6" />
+<img width="2273" alt="sqdiagram2" src="https://github.com/user-attachments/assets/cd2a7b91-9bf4-4d57-971e-f2e611aa42a6" />
 
 ---
 
@@ -476,7 +476,7 @@ internal/
 
 ### 7.1 Entity Relationship Diagram
 
-<img width="1214" height="1614" alt="HireMeMaybe-2" src="https://github.com/user-attachments/assets/b11a6ffb-56f5-4ab2-a588-c8df7f9b42f6" />
+<img width="1214" alt="HireMeMaybe-2" src="https://github.com/user-attachments/assets/b11a6ffb-56f5-4ab2-a588-c8df7f9b42f6" />
 
 ### 7.2 Key Data Models
 
