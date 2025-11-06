@@ -432,51 +432,9 @@ func NewFileController(db *database.DBinstanceStruct, storage CloudStorageClient
 └──────────────┘ └──────────────┘ └──────────────┘
 ```
 
-### 5.2 Request Flow Diagram
+### 5.2 Sequence Diagram (Login and Creating a jobpost)
 
-```
-Client Request
-     │
-     ▼
-┌─────────────────┐
-│  Gin Router     │
-└────────┬────────┘
-         │
-         ▼
-┌─────────────────┐
-│ CORS Middleware │
-└────────┬────────┘
-         │
-         ▼
-┌─────────────────┐     No auth token
-│  RequireAuth    │────────────────────► 401 Unauthorized
-└────────┬────────┘
-         │ Valid JWT
-         ▼
-┌─────────────────┐     Wrong role
-│   CheckRole     │────────────────────► 403 Forbidden
-└────────┬────────┘
-         │ Authorized
-         ▼
-┌─────────────────┐     User banned
-│ CheckPunishment │────────────────────► 403 Forbidden
-└────────┬────────┘
-         │ Not punished
-         ▼
-┌─────────────────┐
-│   Controller    │
-│   (Handler)     │
-└────────┬────────┘
-         │
-         ▼
-┌─────────────────┐
-│  Database/      │
-│  Storage Access │
-└────────┬────────┘
-         │
-         ▼
-   JSON Response
-```
+<img width="2273" height="3552" alt="sqdiagram2" src="https://github.com/user-attachments/assets/cd2a7b91-9bf4-4d57-971e-f2e611aa42a6" />
 
 ---
 
